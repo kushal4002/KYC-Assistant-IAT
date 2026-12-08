@@ -37,21 +37,12 @@ Upload PDF, UTF-8 TXT, PNG, or JPEG files up to 10 MB. The app indexes text from
 
 ## Local data and configuration
 
-The first launch creates a SQLite database at `data/kyc.sqlite3` and adds 12 synthetic cases. Set `KYC_DEMO=0` and choose a new database path to start with an empty workspace:
-
-~~~powershell
-$env:KYC_DEMO = "0"
-$env:KYC_DB = ".\data\empty-workspace.sqlite3"
-python -m review_service.web_app
-~~~
-
-The application is a single-user, loopback-only prototype. Use synthetic or approved test data. Customer records and originals are stored in a local SQLite file, and case evidence is sent to the configured Ollama endpoint for answers. Production use would require deployment controls for authentication, access, encryption, retention, and auditing.
+The application is a single-user, loopback-only prototype. Use synthetic or approved test data. Customer records and originals are stored in DB, and case evidence is sent to the configured Ollama endpoint for answers. Production use would require deployment controls for authentication, access, encryption, retention, and auditing.
 
 Edit `evidence_ingestion/review_policy.yaml` (YAML in JSON syntax) and restart the app to change due-soon, expiry, address age, or required-evidence rules. Default thresholds are 30 days for scheduled reviews, 60 days for upcoming expiry, and a 90-day maximum age for proof of address. These are configurable demonstration rules. The assistant prepares an evidence-based draft for analyst review.
 
 | Setting | Default |
 | --- | --- |
-| `KYC_DB` | `data/kyc.sqlite3` |
 | `KYC_DEMO` | `1` |
 | `KYC_POLICY` | `evidence_ingestion/review_policy.yaml` |
 | `KYC_OLLAMA_URL` | `http://127.0.0.1:11434` |
@@ -59,6 +50,12 @@ Edit `evidence_ingestion/review_policy.yaml` (YAML in JSON syntax) and restart t
 | `KYC_EMBED_MODEL` | `qwen3-embedding:0.6b` |
 
 ## Project structure
+
+1. Ingestion SDK - evidence_ingestion
+2. Retrieval SDK - evidence_retrieval
+3. Agent SDK - kyc_assistant
+4. Frotend - review_dashboard
+5. Service SDK - review_service
 
     kyc-review-desk/
     ├── kyc_assistant/         Case context, review checks, and Ollama Q&A
@@ -76,12 +73,14 @@ The demo evidence folder holds synthetic customer fixtures alongside sample PDFs
 
 The service initializes the database automatically. The project also supports these command-line entry points:
 
-~~~powershell
-python initialize_kyc_database.py
-python -m evidence_ingestion.initialize_workspace
-python -m evidence_retrieval.test_case_search
-python -m kyc_assistant.ask_case KYC-1041 "Is the identity document still valid?"
-python -m review_service.web_app
-~~~
 
-The two configuration files use YAML's JSON syntax. Keep this syntax when editing them.
+## Sample Output
+
+#### DashBoard - Task Summary
+![alt text](image-1.png)
+
+#### Question & Answer - Ask Assistant
+![alt text](image.png)
+
+#### Review Findings
+![alt text](image-2.png)
