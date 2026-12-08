@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Isabella Chen",
+    "risk": "Standard",
+    "review_offset": 16,
+    "identity": "ok",
+    "proof": "old"
+  },
+  {
+    "name": "Oliver Reed",
+    "risk": "Standard",
+    "review_offset": 155,
+    "identity": "ok",
+    "proof": "ok"
+  },
+  {
+    "name": "Aisha Rahman",
+    "risk": "Elevated",
+    "review_offset": 6,
+    "identity": "ok",
+    "proof": "missing"
+  }
+]

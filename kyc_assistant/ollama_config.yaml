@@ -1,0 +1,5 @@
+{
+  "ollama_url": "http://127.0.0.1:11434",
+  "chat_model": "qwen3:4b",
+  "embedding_model": "qwen3-embedding:0.6b"
+}

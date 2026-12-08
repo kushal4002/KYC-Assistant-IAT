@@ -1,0 +1,1782 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>KYC Review Desk</title>
+  <style>
+    :root {
+      --ink: #172137;
+      --muted: #586782;
+      --soft: #71809a;
+      --line: #e3e8f1;
+      --canvas: #f5f7fb;
+      --white: #fff;
+      --accent: #4e46c9;
+      --accent-dark: #3e36a9;
+      --nav: #15203a;
+      --shadow: 0 2px 5px #17213706;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--canvas);
+      font-size: 14px;
+      line-height: 1.45;
+      font-synthesis: none;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit
+    }
+
+    button {
+      cursor: pointer
+    }
+
+    button:disabled {
+      cursor: default;
+      opacity: .53
+    }
+
+    :focus-visible {
+      outline: 3px solid #7d74ed;
+      outline-offset: 2px
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    p {
+      margin: 0
+    }
+
+    h1 {
+      font-size: clamp(27px, 3.1vw, 37px);
+      letter-spacing: -.038em;
+      line-height: 1.15;
+      font-weight: 750
+    }
+
+    h2 {
+      font-size: 17px;
+      font-weight: 730;
+      letter-spacing: -.02em
+    }
+
+    h3 {
+      font-size: 14px
+    }
+
+    small {
+      font-size: 12px
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0
+    }
+
+    .sidebar {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: 224px;
+      display: flex;
+      flex-direction: column;
+      z-index: 2;
+      padding: 25px 15px 17px;
+      color: #eef2ff;
+      background: linear-gradient(165deg, #172441, #111a31 75%)
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin: 2px 9px 38px;
+      font-size: 18px;
+      font-weight: 730;
+      line-height: 1.25;
+      letter-spacing: -.025em
+    }
+
+    .brand small,
+    .profile small {
+      display: block;
+      color: #aebad4;
+      margin-top: 4px;
+      font-weight: 400;
+      letter-spacing: 0
+    }
+
+    .brand-mark,
+    .profile-icon {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 37px;
+      height: 37px;
+      border-radius: 10px;
+      background: #7569ef;
+      color: #fff;
+      font-weight: 700;
+      font-size: 22px;
+      box-shadow: inset 0 1px 1px #ffffff38
+    }
+
+    .nav-heading {
+      margin: 0 11px 11px;
+      color: #a3b0cd;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .16em
+    }
+
+    nav {
+      display: grid;
+      gap: 5px
+    }
+
+    nav a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 11px;
+      border-radius: 8px;
+      color: #c5cee4;
+      min-height: 41px;
+      font-size: 13px;
+      font-weight: 600
+    }
+
+    nav i {
+      font-style: normal;
+      font-size: 18px;
+      line-height: 1;
+      width: 18px;
+      text-align: center
+    }
+
+    nav a:hover {
+      background: #ffffff10;
+      color: #fff
+    }
+
+    nav a[aria-current] {
+      background: #7163ed37;
+      color: #fff;
+      box-shadow: inset 3px 0 #8f83ff
+    }
+
+    #queue-count {
+      margin-left: auto;
+      border-radius: 6px;
+      padding: 1px 6px;
+      background: #ffffff16;
+      font-size: 11px
+    }
+
+    .sidebar-bottom {
+      margin-top: auto
+    }
+
+    .local-status {
+      margin: 0 4px 15px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff0a;
+      border: 1px solid #ffffff16;
+      border-radius: 8px;
+      color: #c5cee4;
+      font-size: 12px
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: #edaf64;
+      border-radius: 50%;
+      flex: none
+    }
+
+    .status-dot.ready {
+      background: #62d8a8;
+      box-shadow: 0 0 10px #62d8a84a
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      border-top: 1px solid #ffffff18;
+      padding: 14px 4px 2px;
+      font-size: 12px;
+      font-weight: 650
+    }
+
+    .profile-icon {
+      width: 31px;
+      height: 31px;
+      border-radius: 50%;
+      color: #ddd9ff;
+      background: #33306b;
+      font-size: 11px
+    }
+
+    .workspace {
+      margin-left: 224px;
+      min-height: 100vh
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 31px;
+      min-height: 60px;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    .topbar strong {
+      color: var(--ink)
+    }
+
+    .slash {
+      margin: 0 9px;
+      color: #8a97ad
+    }
+
+    .today {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap
+    }
+
+    main {
+      max-width: 1510px;
+      margin: 0 auto;
+      padding: 29px 31px 44px
+    }
+
+    .page-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 18px;
+      margin: 0 0 23px
+    }
+
+    .page-title p {
+      margin-top: 7px;
+      color: var(--muted)
+    }
+
+    .page-title .eyebrow {
+      color: #5148bd;
+      margin: 0 0 8px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .16em
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex: none
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 37px;
+      padding: 7px 12px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      font-weight: 650;
+      font-size: 12px;
+      line-height: 1.35;
+      transition: background .16s, border-color .16s
+    }
+
+    .primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 1px 2px #33289030
+    }
+
+    .primary:hover {
+      background: var(--accent-dark)
+    }
+
+    .secondary {
+      background: #fff;
+      color: var(--ink);
+      border-color: #dce3ef
+    }
+
+    .secondary:hover,
+    .quiet:hover {
+      background: #f0f1fd;
+      border-color: #dcd8fb
+    }
+
+    .quiet {
+      background: transparent;
+      color: var(--accent-dark)
+    }
+
+    .inline-icon {
+      font-size: 16px;
+      line-height: 1
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      min-width: 0
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 15px;
+      margin-bottom: 17px
+    }
+
+    .metric {
+      padding: 15px 16px 14px
+    }
+
+    .metric-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: .07em
+    }
+
+    .metric-icon {
+      width: 31px;
+      height: 31px;
+      flex: none;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      font-weight: 750
+    }
+
+    .metric-icon.violet {
+      color: #5046bc;
+      background: #eeebff
+    }
+
+    .metric-icon.red {
+      color: #b94050;
+      background: #fdecee
+    }
+
+    .metric-icon.amber {
+      color: #9b580f;
+      background: #fff1dd
+    }
+
+    .metric-icon.green {
+      color: #287e6d;
+      background: #e3f5f0
+    }
+
+    .metric>strong {
+      display: block;
+      margin-top: 3px;
+      font-size: 31px;
+      line-height: 1.06;
+      letter-spacing: -.045em;
+      font-variant-numeric: tabular-nums
+    }
+
+    .metric p {
+      color: var(--muted);
+      margin-top: 6px;
+      font-size: 11px
+    }
+
+    .chart-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 1fr;
+      gap: 15px;
+      margin-bottom: 17px
+    }
+
+    .chart {
+      min-height: 234px;
+      padding: 16px 17px
+    }
+
+    .chart>p,
+    .panel-header p,
+    .dialog-header p {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 3px
+    }
+
+    .bar-chart {
+      display: grid;
+      gap: 11px;
+      margin-top: 19px
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 125px 1fr 19px;
+      gap: 9px;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    .bar-row strong {
+      text-align: right;
+      color: var(--ink)
+    }
+
+    .bar-track {
+      background: #f0f2f8;
+      border-radius: 4px;
+      height: 9px;
+      overflow: hidden
+    }
+
+    .bar {
+      display: block;
+      height: 100%;
+      border-radius: 4px
+    }
+
+    .bar.lilac {
+      background: #8a7bee
+    }
+
+    .bar.orange {
+      background: #eea653
+    }
+
+    .bar.pink {
+      background: #df687c
+    }
+
+    .bar.blue {
+      background: #668ce3
+    }
+
+    .bar.teal {
+      background: #59ae9d
+    }
+
+    .status-chart {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 26px;
+      margin-top: 19px
+    }
+
+    .donut {
+      width: 131px;
+      height: 131px;
+      flex: none;
+      padding: 14px;
+      border-radius: 50%
+    }
+
+    .donut>div {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: #fff;
+      border-radius: 50%
+    }
+
+    .donut strong {
+      font-size: 26px;
+      line-height: 1.15
+    }
+
+    .donut div span {
+      font-size: 11px;
+      color: var(--muted)
+    }
+
+    .legend {
+      display: grid;
+      gap: 12px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+      width: min(100%, 170px)
+    }
+
+    .legend li {
+      display: grid;
+      grid-template-columns: 8px 1fr auto;
+      align-items: center;
+      gap: 7px;
+      color: var(--muted);
+      font-size: 12px
+    }
+
+    .legend strong {
+      color: var(--ink)
+    }
+
+    .swatch {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%
+    }
+
+    .swatch-0 {
+      background: #df6569
+    }
+
+    .swatch-1 {
+      background: #efae53
+    }
+
+    .swatch-2 {
+      background: #54aa96
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 17px
+    }
+
+    .table-scroll {
+      position: relative;
+      overflow-x: auto
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      white-space: nowrap;
+      font-size: 12px
+    }
+
+    th {
+      padding: 9px 15px;
+      color: var(--muted);
+      background: #f7f9fd;
+      border-block: 1px solid #edf0f6;
+      font-weight: 650
+    }
+
+    td {
+      padding: 10px 15px;
+      border-bottom: 1px solid #edf0f6
+    }
+
+    th:first-child,
+    td:first-child {
+      padding-left: 17px
+    }
+
+    tr:last-child td {
+      border-bottom: 0
+    }
+
+    tbody tr:hover {
+      background: #fafbff
+    }
+
+    .identity {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px
+    }
+
+    .identity:hover strong {
+      color: var(--accent-dark);
+      text-decoration: underline
+    }
+
+    .identity small {
+      display: block;
+      color: var(--muted);
+      margin-top: 1px;
+      font-size: 11px
+    }
+
+    .avatar,
+    .doc-icon {
+      display: grid;
+      place-items: center;
+      width: 33px;
+      height: 33px;
+      border-radius: 9px;
+      background: #efedff;
+      color: #5148b8;
+      font-weight: 750;
+      flex: none
+    }
+
+    tr:nth-child(3n+2) .avatar {
+      background: #e9f4ff;
+      color: #365a95
+    }
+
+    tr:nth-child(3n) .avatar {
+      background: #e6f5ef;
+      color: #2c7565
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      width: max-content;
+      padding: 3px 7px;
+      background: #edf0f6;
+      color: #43516b;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap
+    }
+
+    .badge::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: currentColor
+    }
+
+    .badge.danger {
+      background: #fce9ed;
+      color: #a03446
+    }
+
+    .badge.warning {
+      background: #fff0da;
+      color: #8f5616
+    }
+
+    .badge.success {
+      background: #e4f4ee;
+      color: #236d5d
+    }
+
+    .overdue {
+      color: #a03446;
+      font-weight: 700
+    }
+
+    .row-link {
+      display: inline-grid;
+      place-items: center;
+      width: 28px;
+      height: 26px;
+      color: var(--accent-dark);
+      border-radius: 6px;
+      font-size: 17px
+    }
+
+    .row-link:hover {
+      background: #eeebff
+    }
+
+    .filters {
+      justify-content: flex-start;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .filters label {
+      min-width: 178px
+    }
+
+    .filters .muted {
+      margin: 0 0 8px auto
+    }
+
+    label {
+      display: grid;
+      gap: 5px;
+      color: #33415c;
+      font-size: 12px;
+      font-weight: 650
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid #d7dfed;
+      background: #fff;
+      border-radius: 7px;
+      padding: 8px 10px;
+      min-height: 37px;
+      color: var(--ink)
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #687894
+    }
+
+    .check {
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .check input {
+      width: 16px;
+      min-height: 0;
+      height: 16px;
+      accent-color: var(--accent)
+    }
+
+    textarea {
+      resize: vertical
+    }
+
+    .empty,
+    .loading {
+      text-align: center;
+      padding: 35px 15px;
+      color: var(--muted)
+    }
+
+    .empty strong {
+      color: var(--ink)
+    }
+
+    .empty p {
+      margin-top: 4px
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 12px
+    }
+
+    .back-link {
+      display: inline-block;
+      color: var(--accent-dark);
+      margin-bottom: 12px;
+      font-weight: 650;
+      font-size: 13px
+    }
+
+    .back-link:hover {
+      text-decoration: underline
+    }
+
+    .case-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      align-items: start;
+      gap: 15px
+    }
+
+    .record {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      padding: 3px 17px 17px;
+      margin: 0
+    }
+
+    .record dt {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700
+    }
+
+    .record dd {
+      margin: 3px 0 0;
+      font-weight: 600;
+      overflow-wrap: anywhere
+    }
+
+    .findings {
+      padding: 0 17px 13px
+    }
+
+    .findings article {
+      display: flex;
+      gap: 10px;
+      padding: 10px 0;
+      border-top: 1px solid var(--line)
+    }
+
+    .findings p,
+    .findings small,
+    .questions {
+      color: var(--muted);
+      font-size: 13px;
+      overflow-wrap: anywhere
+    }
+
+    .findings small {
+      display: block;
+      color: var(--soft);
+      font-size: 11px;
+      margin-top: 4px
+    }
+
+    .finding-marker {
+      width: 22px;
+      height: 22px;
+      display: grid;
+      place-items: center;
+      flex: none;
+      background: #fff0da;
+      color: #8f5616;
+      border-radius: 7px;
+      font-weight: 750
+    }
+
+    .finding-marker.high {
+      background: #fce9ed;
+      color: #a03446
+    }
+
+    .questions {
+      padding: 0 17px 16px
+    }
+
+    .questions ul {
+      margin: 0;
+      padding-left: 21px
+    }
+
+    .questions li+li {
+      margin-top: 5px
+    }
+
+    .section-gap {
+      margin-top: 15px
+    }
+
+    .document-list {
+      padding: 0 17px
+    }
+
+    .doc-row {
+      display: grid;
+      grid-template-columns: auto minmax(120px, 1fr) auto auto;
+      gap: 11px;
+      align-items: center;
+      border-top: 1px solid var(--line);
+      padding: 12px 0
+    }
+
+    .doc-row h3,
+    .doc-row p {
+      overflow-wrap: anywhere
+    }
+
+    .doc-row p {
+      color: var(--muted);
+      font-size: 12px
+    }
+
+    .doc-actions {
+      display: flex;
+      gap: 5px;
+      justify-content: flex-end;
+      flex-wrap: wrap
+    }
+
+    .model-pill {
+      display: inline-flex;
+      border: 1px solid #dcd8fb;
+      border-radius: 30px;
+      padding: 7px 12px;
+      background: #eeebff;
+      color: var(--accent-dark);
+      font-weight: 650
+    }
+
+    .model-notice {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #fff8ec;
+      padding: 11px 17px;
+      color: #784c1c
+    }
+
+    .conversation {
+      display: grid;
+      min-height: 310px;
+      padding: 18px;
+      gap: 11px;
+      align-content: center
+    }
+
+    .assistant-empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 18px 0
+    }
+
+    .assistant-empty>span {
+      display: inline-grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      margin-bottom: 12px;
+      border-radius: 13px;
+      color: var(--accent);
+      background: #eeebff;
+      font-size: 26px
+    }
+
+    .assistant-empty h2 {
+      color: var(--ink);
+      margin-bottom: 5px
+    }
+
+    .suggestions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 15px
+    }
+
+    .message {
+      padding: 12px 14px;
+      max-width: 90%;
+      border-radius: 10px;
+      overflow-wrap: anywhere
+    }
+
+    .user-message {
+      justify-self: end;
+      background: #eceaff;
+      color: #2f277b;
+      white-space: pre-wrap
+    }
+
+    .answer-message {
+      justify-self: start;
+      background: #f6f8fc;
+      border: 1px solid var(--line)
+    }
+
+    .answer-message h3 small {
+      font-weight: 500;
+      color: var(--muted);
+      margin-left: 6px
+    }
+
+    .answer-text {
+      white-space: pre-wrap;
+      margin-top: 8px
+    }
+
+    .sources {
+      display: grid;
+      gap: 4px;
+      margin-top: 12px
+    }
+
+    .sources h4 {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 2px
+    }
+
+    .source {
+      font-size: 12px;
+      padding: 4px 7px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 6px
+    }
+
+    .source summary {
+      cursor: pointer
+    }
+
+    .source-id {
+      color: var(--accent-dark);
+      font-weight: 750
+    }
+
+    .source p {
+      margin: 5px 0;
+      white-space: pre-wrap
+    }
+
+    .source a {
+      color: var(--accent-dark);
+      text-decoration: underline
+    }
+
+    .ask-form {
+      display: flex;
+      align-items: flex-end;
+      gap: 9px;
+      border-top: 1px solid var(--line);
+      padding: 13px 17px
+    }
+
+    .ask-form textarea {
+      flex: 1
+    }
+
+    .error-message,
+    .form-error {
+      background: #fce9ed;
+      color: #982b3b;
+      border-radius: 7px;
+      padding: 10px 12px
+    }
+
+    dialog {
+      width: min(92vw, 530px);
+      padding: 0;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      box-shadow: 0 22px 80px #17213750
+    }
+
+    dialog::backdrop {
+      background: #121a328a
+    }
+
+    .dialog-header,
+    .dialog-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 17px;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .dialog-header .quiet {
+      font-size: 20px
+    }
+
+    .dialog-fields {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      border: 0;
+      padding: 14px 17px;
+      min-width: 0
+    }
+
+    .dialog-footer {
+      justify-content: flex-end;
+      border-bottom: 0;
+      border-top: 1px solid var(--line)
+    }
+
+    .form-error {
+      margin: 0 17px 12px
+    }
+
+    #toast {
+      position: fixed;
+      z-index: 3;
+      bottom: 14px;
+      right: 14px;
+      max-width: calc(100vw - 28px);
+      display: none;
+      border-radius: 8px;
+      padding: 9px 13px;
+      background: var(--nav);
+      color: #fff
+    }
+
+    #toast.shown {
+      display: block
+    }
+
+    @media (max-width:1050px) {
+      .sidebar {
+        width: 180px;
+        padding-inline: 11px
+      }
+
+      .workspace {
+        margin-left: 180px
+      }
+
+      main,
+      .topbar {
+        padding-inline: 22px
+      }
+
+      .metrics,
+      .chart-grid {
+        gap: 10px
+      }
+
+      .bar-row {
+        grid-template-columns: 110px 1fr 17px;
+        gap: 6px
+      }
+
+      .status-chart {
+        gap: 13px
+      }
+
+      .donut {
+        width: 108px;
+        height: 108px;
+        padding: 11px
+      }
+    }
+
+    @media (max-width:790px) {
+      .sidebar {
+        width: 100%;
+        position: static;
+        padding: 10px 12px;
+        gap: 8px
+      }
+
+      .brand {
+        margin: 0;
+        font-size: 15px
+      }
+
+      .brand-mark {
+        width: 30px;
+        height: 30px;
+        font-size: 17px
+      }
+
+      .brand small,
+      .nav-heading,
+      .profile {
+        display: none
+      }
+
+      .sidebar-bottom {
+        position: absolute;
+        right: 12px;
+        top: 9px
+      }
+
+      .local-status {
+        margin: 0;
+        padding: 5px 7px;
+        font-size: 11px
+      }
+
+      nav {
+        grid-template-columns: repeat(4, minmax(0, 1fr))
+      }
+
+      nav a {
+        gap: 6px;
+        justify-content: center;
+        text-align: center;
+        padding: 5px 2px;
+        min-height: 37px;
+        font-size: 11px
+      }
+
+      nav i,
+      #queue-count {
+        display: none
+      }
+
+      nav a[aria-current] {
+        box-shadow: inset 0 -2px #8f83ff
+      }
+
+      .workspace {
+        margin-left: 0
+      }
+
+      .topbar {
+        min-height: 43px
+      }
+
+      main {
+        padding-block: 20px 32px
+      }
+
+      .page-title {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px
+      }
+    }
+
+    @media (max-width:560px) {
+
+      main,
+      .topbar {
+        padding-inline: 12px
+      }
+
+      .metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+
+      .chart-grid,
+      .case-grid {
+        grid-template-columns: 1fr
+      }
+
+      .chart {
+        min-height: auto
+      }
+
+      .status-chart {
+        margin-bottom: 6px
+      }
+
+      .doc-row {
+        grid-template-columns: auto minmax(0, 1fr)
+      }
+
+      .doc-row>.badge,
+      .doc-actions {
+        grid-column: 2;
+        justify-content: flex-start
+      }
+
+      .filters .muted {
+        margin-left: 0
+      }
+
+      .ask-form {
+        flex-wrap: wrap
+      }
+
+      .ask-form textarea {
+        flex-basis: 100%
+      }
+
+      .message {
+        max-width: 100%
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      * {
+        transition: none !important
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#overview" aria-label="KYC Review Desk home">
+      <span class="brand-mark" aria-hidden="true">✓</span>
+      <span>Review Desk<small>KYC workspace</small></span>
+    </a>
+    <p class="nav-heading">WORKSPACE</p>
+    <nav aria-label="Workspace">
+      <a href="#overview" data-nav="overview"><i aria-hidden="true">▦</i> Overview</a>
+      <a href="#queue" data-nav="queue"><i aria-hidden="true">☷</i> Review queue <span id="queue-count"></span></a>
+      <a href="#documents" data-nav="documents"><i aria-hidden="true">▤</i> Documents</a>
+      <a href="#assistant" data-nav="assistant"><i aria-hidden="true">✧</i> Ask assistant</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="local-status"><span class="status-dot" id="model-dot"></span><span id="model-label">Checking
+          Ollama…</span></div>
+      <div class="profile"><span class="profile-icon" aria-hidden="true">CA</span><span>Compliance Analyst<small>Local
+            workspace</small></span></div>
+    </div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><span>Workspace <span class="slash">/</span> <strong
+          id="current-page">Overview</strong></span><span class="today" id="today"></span></header>
+    <main id="main" aria-busy="true">
+      <p class="loading">Loading your review workspace…</p>
+    </main>
+  </div>
+  <dialog id="modal" aria-labelledby="modal-title">
+    <div id="modal-content"></div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script>
+    const main = document.querySelector("#main");
+    const dialog = document.querySelector("#modal");
+    const modalContent = document.querySelector("#modal-content");
+    const state = {
+      cases: [], model: null, route: {}, selected: "", search: "", filter: "All statuses",
+      threads: {}, pending: new Set(), detail: null, renderId: 0
+    };
+    const statuses = ["Action required", "Needs review", "Up to date"];
+    const types = { identity: "Identity document", address: "Proof of address", other: "Supporting evidence" };
+    const labels = { name: "Full name", dob: "Date of birth", address: "Address", expiry: "Expiry date", issued: "Issue date" };
+    const matchers = [
+      ["Missing evidence", ["missing"], "lilac"],
+      ["Expired / expiring", ["expired", "expiring", "stale_address"], "orange"],
+      ["Information conflicts", ["conflict", "date_conflict"], "pink"],
+      ["Review timing", ["overdue", "due_soon"], "blue"],
+      ["Incomplete fields", ["incomplete"], "teal"]
+    ];
+    const e = (value = "") => String(value ?? "").replace(/[&<>"']/g,
+      char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
+    const niceDate = value => value ? new Intl.DateTimeFormat("en", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })
+      .format(new Date(value.slice(0, 10) + "T00:00:00Z")) : "—";
+    const initials = name => name.trim().split(/\s+/).slice(0, 2).map(word => [...word][0]).join("").toUpperCase();
+    const size = bytes => bytes >= 1024 ? (bytes / 1024).toFixed(1) + " KB" : bytes + " B";
+    const casePath = id => "/api/cases/" + encodeURIComponent(id);
+    const caseLink = id => "#case/" + encodeURIComponent(id);
+    const icon = glyph => '<span class="inline-icon" aria-hidden="true">' + glyph + '</span>';
+
+    async function api(path, method = "GET", data, raw = false) {
+      const options = { method };
+      if (data !== undefined) {
+        options.headers = { "Content-Type": raw ? "application/octet-stream" : "application/json" };
+        options.body = raw ? data : JSON.stringify(data);
+      }
+      const response = await fetch(path, options);
+      const json = await response.json();
+      if (!response.ok) throw Error(json.error || "The request failed.");
+      return json;
+    }
+
+    async function refresh() {
+      const data = await api("/api/cases");
+      state.cases = data.cases;
+      state.today = data.today;
+      state.policy = data.policy;
+      document.querySelector("#queue-count").textContent = state.cases.filter(item => item.status !== "Up to date").length;
+      document.querySelector("#today").textContent = niceDate(data.today);
+    }
+
+    async function refreshModel() {
+      try {
+        state.model = await api("/api/model");
+      } catch {
+        state.model = { ready: false, message: "Model status is unavailable. Try refreshing." };
+      }
+      document.querySelector("#model-label").textContent = state.model.ready ? "Ollama connected" : "Ollama unavailable";
+      document.querySelector("#model-dot").classList.toggle("ready", state.model.ready);
+      if (state.route.view === "assistant") renderAssistant();
+    }
+
+    function badge(status) {
+      const style = {
+        "Action required": "danger", "Needs review": "warning", "Up to date": "success",
+        "Follow up": "danger", "Check needed": "warning", "Reviewed fields": "success", "Stored": "neutral",
+        "High": "danger", "Elevated": "warning", "Standard": "neutral"
+      }[status] || "neutral";
+      return '<span class="badge ' + style + '">' + e(status) + '</span>';
+    }
+
+    function headline(title, detail, actions = "", kicker = "") {
+      return '<section class="page-title"><div>' + (kicker ? '<p class="eyebrow">' + e(kicker) + '</p>' : "") +
+        '<h1>' + e(title) + '</h1><p>' + e(detail) + '</p></div><div class="actions">' + actions + '</div></section>';
+    }
+
+    function table(rows) {
+      if (!rows.length) return '<div class="empty"><strong>No matching cases</strong><p>Create a customer record or adjust the filters.</p></div>';
+      return '<div class="table-scroll" tabindex="0" role="region" aria-label="Customer review cases"><table><thead><tr><th scope="col">Customer</th><th scope="col">Status</th>' +
+        '<th scope="col">Risk tier</th><th scope="col">Review due</th><th scope="col">Findings</th><th scope="col"><span class="sr-only">Open case</span></th></tr></thead><tbody>' +
+        rows.map(item => '<tr><td><a class="identity" href="' + caseLink(item.id) + '"><span class="avatar">' + e(initials(item.name)) +
+          '</span><span><strong>' + e(item.name) + '</strong><small>' + e(item.id) + ' · ' + e(item.segment) + '</small></span></a></td><td>' +
+          badge(item.status) + '</td><td>' + badge(item.risk) + '</td><td class="' + (item.days_to_review < 0 ? "overdue" : "") +
+          '">' + niceDate(item.review_due) + '</td><td>' + item.findings.length + '</td><td><a class="row-link" href="' + caseLink(item.id) +
+          '" aria-label="Open ' + e(item.name) + '">→</a></td></tr>').join("") + '</tbody></table></div>';
+    }
+
+    function renderOverview() {
+      const cases = state.cases;
+      const total = cases.length;
+      const counts = statuses.map(status => cases.filter(item => item.status === status).length);
+      const findings = cases.flatMap(item => item.findings);
+      const overdue = findings.filter(item => item.code === "overdue").length;
+      const docs = cases.reduce((sum, item) => sum + item.document_count, 0);
+      const graph = matchers.map(([label, codes, color]) => ({ label, color, count: findings.filter(item => codes.includes(item.code)).length }));
+      const maximum = Math.max(...graph.map(item => item.count), 1);
+      const reviewCards = [
+        ["CUSTOMERS", total, docs + " evidence files on record", "▦", "violet"],
+        ["ACTION REQUIRED", counts[0], overdue + " overdue KYC reviews", "!", "red"],
+        ["NEEDS REVIEW", counts[1], "Cases with a review warning", "◷", "amber"],
+        ["UP TO DATE", counts[2], "Passing configured checks", "✓", "green"]
+      ];
+      const percent = count => total ? count / total * 100 : 0;
+      const ring = total ? "conic-gradient(#df6569 0 " + percent(counts[0]) + "%, #efae53 " + percent(counts[0]) +
+        "% " + percent(counts[0] + counts[1]) + "%, #54aa96 " + percent(counts[0] + counts[1]) + "% 100%)" : "#edf0f6";
+      main.innerHTML = headline("KYC refresh overview", "Track upcoming reviews, validate customer evidence, and resolve outstanding findings.",
+        '<button class="button primary" data-action="new">' + icon("+") + ' Add customer</button>', "CUSTOMER DUE DILIGENCE") +
+        '<section class="metrics" aria-label="Portfolio statistics">' + reviewCards.map(([label, count, sub, glyph, color]) =>
+          '<article class="card metric"><div class="metric-top"><span>' + label + '</span><span aria-hidden="true" class="metric-icon ' + color +
+          '">' + glyph + '</span></div><strong>' + count + '</strong><p>' + sub + '</p></article>').join("") + '</section>' +
+        '<section class="chart-grid"><article class="card chart"><h2>Validation findings</h2><p>Open findings across all customer records</p>' +
+        '<div class="bar-chart">' + graph.map(item => '<div class="bar-row"><span>' + item.label + '</span><span class="bar-track"><span class="bar ' +
+          item.color + '" style="width:' + (item.count / maximum * 100) + '%"></span></span><strong>' + item.count +
+          '</strong></div>').join("") + '</div></article><article class="card chart"><h2>Review status</h2><p>Customer records by status</p>' +
+        '<div class="status-chart"><div class="donut" aria-hidden="true" style="background:' + ring + '"><div><strong>' + total +
+        '</strong><span>Customers</span></div></div><ul class="legend">' + statuses.map((status, idx) => '<li><span class="swatch swatch-' +
+          idx + '"></span><span>' + status + '</span><strong>' + counts[idx] + '</strong></li>').join("") + '</ul></div></article></section>' +
+        '<section class="card queue-card"><div class="panel-header"><div><h2>Priority review queue</h2><p>Records with unresolved findings</p></div>' +
+        '<a class="button secondary" href="#queue">View review queue →</a></div>' + table(cases.filter(c => c.findings.length).slice(0, 5)) + '</section>';
+    }
+
+    function renderQueue() {
+      main.innerHTML = headline("Review queue", "Search customer records and open a case to work through its findings.",
+        '<button class="button primary" data-action="new">' + icon("+") + ' Add customer</button>') +
+        '<section class="card queue-card"><div class="panel-header filters"><label>Search customers<input id="search" type="search" placeholder="Name or case ID" value="' +
+        e(state.search) + '"></label><label>Review status<select id="status-filter">' +
+        ["All statuses", ...statuses].map(status => '<option' + (status === state.filter ? " selected" : "") + '>' + status + '</option>').join("") +
+        '</select></label><span class="muted" id="result-count" aria-live="polite"></span></div><div id="case-table"></div></section>';
+      updateQueue();
+    }
+
+    function updateQueue() {
+      const query = state.search.trim().toLowerCase();
+      const results = state.cases.filter(item => (state.filter === "All statuses" || state.filter === item.status) &&
+        (item.name + " " + item.id + " " + item.segment).toLowerCase().includes(query));
+      document.querySelector("#case-table").innerHTML = table(results);
+      document.querySelector("#result-count").textContent = results.length + (results.length === 1 ? " customer" : " customers");
+    }
+
+    function caseOptions(current, placeholder = false) {
+      return (placeholder ? '<option value="">Select a customer</option>' : "") + state.cases.map(item => '<option value="' + e(item.id) + '"' +
+        (item.id === current ? " selected" : "") + '>' + e(item.name) + ' · ' + e(item.id) + '</option>').join("");
+    }
+
+    function documentList(detail, canEdit = true) {
+      if (!detail.documents.length) return '<div class="empty"><strong>No evidence uploaded</strong><p>Upload a document to begin validating recorded information.</p></div>';
+      return '<div class="document-list">' + detail.documents.map(doc => '<article class="doc-row"><span class="doc-icon" aria-hidden="true">▤</span><div>' +
+        '<h3>' + e(doc.filename) + '</h3><p>' + e(types[doc.kind]) + ' · ' + size(doc.size) + ' · ' + niceDate(doc.uploaded) + '</p>' +
+        '<p>' + e(doc.extraction_note || (Object.values(doc.fields).some(Boolean) ? doc.source + ' fields' : 'No observed fields')) + '</p></div>' +
+        badge(detail.document_status[doc.id]) + '<div class="doc-actions">' +
+        (canEdit ? '<button class="button quiet" data-action="fields" data-doc="' + e(doc.id) + '">View / edit fields</button>' : "") +
+        '<a class="button secondary" href="' + casePath(detail.customer.id) + '/documents/' + e(doc.id) + '">Download</a></div></article>').join("") + '</div>';
+    }
+
+    function renderCase(detail) {
+      const person = detail.customer;
+      const docs = Object.fromEntries(detail.documents.map(doc => [doc.id, doc.filename]));
+      const questions = [...new Set(detail.findings.map(finding => finding.question))];
+      const details = [["Case ID", person.id], ["Date of birth", niceDate(person.dob)], ["Address", person.address],
+      ["Review due", niceDate(person.review_due)], ["Risk tier", person.risk], ["Segment", person.segment]];
+      main.innerHTML = '<a class="back-link" href="#queue">← Review queue</a>' +
+        headline(person.name, person.id + " · " + person.segment + (person.demo ? " · Synthetic demo case" : ""),
+          '<a class="button secondary" href="#assistant/' + e(person.id) + '">✧ Ask assistant</a>' +
+          '<a class="button primary" href="' + casePath(person.id) + '/summary">↓ Download summary</a>') +
+        '<div class="case-grid"><section class="card" id="record"><div class="panel-header"><div><h2>Customer master record</h2><p>Details used for consistency checks</p></div>' +
+        '<button class="button secondary" data-action="edit">Edit record</button></div><dl class="record">' +
+        details.map(([label, value]) => '<div><dt>' + label + '</dt><dd>' + e(value) + '</dd></div>').join("") + '</dl></section>' +
+        '<section class="card case-summary" id="findings"><div class="panel-header"><div><h2>Review findings</h2><p>' + detail.findings.length +
+        ' outstanding ' + (detail.findings.length === 1 ? "finding" : "findings") + '</p></div>' + badge(detail.status) +
+        '</div><div class="findings">' + (detail.findings.length ? detail.findings.map(f => '<article><span class="finding-marker ' +
+          e(f.severity) + '" aria-hidden="true">!</span><div><h3>' + e(f.title) + '</h3><p>' + e(f.detail) + '</p><small>Evidence · ' +
+          e(docs[f.document_id] || "Customer record / evidence inventory") + '</small></div></article>').join("") :
+          '<p>No issues found in the recorded evidence and configured checks.</p>') + '</div></section></div>' +
+        '<section class="card section-gap"><div class="panel-header"><div><h2>Outstanding questions</h2><p>Follow-up for the compliance analyst</p></div></div>' +
+        '<div class="questions">' + (questions.length ? '<ul>' + questions.map(item => '<li>' + e(item) + '</li>').join("") + '</ul>' :
+          '<p>No outstanding questions from these checks.</p>') + '</div></section>' +
+        '<section class="card section-gap"><div class="panel-header"><div><h2>Evidence on file</h2><p>Original files and observed fields</p></div>' +
+        '<button class="button primary" data-action="upload">' + icon("+") + ' Upload document</button></div>' + documentList(detail) + '</section>';
+    }
+
+    function renderDocuments(detail) {
+      main.innerHTML = headline("Documents", "Upload evidence, review observed fields, and download original files.",
+        '<button class="button primary" data-action="upload"' + (state.cases.length ? "" : " disabled") + '>' + icon("+") + ' Upload document</button>') +
+        '<section class="card"><div class="panel-header filters"><label>Customer<select id="documents-case">' +
+        caseOptions(detail?.customer.id, !detail) + '</select></label>' + (detail ? '<a class="button secondary" href="' +
+          caseLink(detail.customer.id) + '">Open case →</a>' : "") + '</div>' + (detail ? documentList(detail) :
+            '<div class="empty"><strong>No customer selected</strong><p>Select a case to view its evidence.</p></div>') + '</section>';
+    }
+
+    function sourceCard(source, caseId, cited) {
+      const url = source.document_id ? casePath(caseId) + "/documents/" + e(source.document_id) : caseLink(caseId);
+      return '<details class="source"><summary><span class="source-id">' + e(source.citation) + '</span> ' + e(source.label) +
+        (cited ? "" : ' <span class="muted">· retrieved</span>') + '</summary><p>' + e(source.text) +
+        '</p><a href="' + url + '">' + (source.document_id ? "Download original" : "Open case") + ' ↗</a></details>';
+    }
+
+    function renderAssistant(focus = false) {
+      const caseId = state.route.id || state.cases[0]?.id || "";
+      state.selected = caseId;
+      const turns = state.threads[caseId] || [];
+      const busy = state.pending.has(caseId);
+      const model = state.model;
+      const preserve = document.querySelector("#question")?.value || "";
+      const canAsk = caseId && !busy && model?.ready !== false;
+      main.innerHTML = headline("Ask the assistant", "Ask about one customer record and inspect the evidence behind the answer.",
+        model?.model ? '<span class="model-pill">✧ ' + e(model.model) + '</span>' : "") +
+        '<section class="card assistant"><div class="panel-header filters"><label>Customer<select id="assistant-case">' + caseOptions(caseId, !caseId) +
+        '</select></label>' + (caseId ? '<a class="button secondary" href="' + caseLink(caseId) + '">Open case →</a>' : "") + '</div>' +
+        (model?.ready === false ? '<div class="model-notice"><span>' + e(model.message) + '</span><button class="button secondary" data-action="model">Check again</button></div>' : "") +
+        '<div class="conversation" aria-live="polite">' + (turns.length ? turns.map(turn => '<div class="message user-message"><p>' + e(turn.question) +
+          '</p></div>' + (turn.error ? '<div class="message error-message">' + e(turn.error) + '</div>' : turn.result ?
+            '<article class="message answer-message"><h3>✧ Review assistant <small>' + e(turn.result.retrieval) + '</small></h3><p class="answer-text">' +
+            e(turn.result.answer) + '</p><div class="sources"><h4>' + (turn.result.cited_sources.length ? "Cited and retrieved evidence" : "Retrieved evidence") +
+            '</h4>' + turn.result.sources.map(s => sourceCard(s, caseId, turn.result.cited_sources.includes(s.citation))).join("") + '</div></article>' :
+            '<div class="message answer-message">Retrieving case evidence and preparing an answer…</div>')).join("") :
+          '<div class="assistant-empty"><span aria-hidden="true">✧</span><h2>What would you like to check?</h2><p>Ask about expiry, mismatched fields, or outstanding evidence.</p>' +
+          '<div class="suggestions">' + ["What needs follow-up?", "Is the identity document still valid?", "Which details conflict?"].map(q =>
+            '<button class="button secondary" data-action="suggest" data-question="' + q + '"' + (!canAsk ? " disabled" : "") + '>' + q + '</button>').join("") +
+          '</div></div>') + '</div><form id="ask-form" class="ask-form"><label class="sr-only" for="question">Question</label>' +
+        '<textarea id="question" name="question" rows="2" maxlength="1000" placeholder="Ask a question about this case…" required' +
+        (!canAsk ? " disabled" : "") + '>' + e(preserve) + '</textarea><button type="submit" class="button primary"' +
+        (!canAsk ? " disabled" : "") + '>Ask assistant ↑</button></form></section>';
+      if (focus && canAsk) document.querySelector("#question").focus();
+    }
+
+    async function navigate() {
+      const [view = "overview", id = ""] = location.hash.slice(1).split("/");
+      const headings = { overview: "Overview", queue: "Review queue", documents: "Documents", assistant: "Ask assistant", case: "Customer case" };
+      state.route = { view: Object.hasOwn(headings, view) ? view : "overview", id };
+      const current = state.route.view;
+      const renderId = ++state.renderId;
+      state.detail = null;
+      document.querySelector("#current-page").textContent = headings[current];
+      document.querySelectorAll("[data-nav]").forEach(link => {
+        if (link.dataset.nav === (current === "case" ? "queue" : current)) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      });
+      main.setAttribute("aria-busy", "false");
+      if (current === "overview") renderOverview();
+      if (current === "queue") renderQueue();
+      if (current === "assistant") {
+        main.replaceChildren();
+        if (id && !state.cases.some(item => item.id === id)) state.route.id = "";
+        renderAssistant();
+      }
+      if (current === "case" || current === "documents") {
+        const selected = id || (current === "documents" ? state.cases[0]?.id : "");
+        if (!selected && current === "documents") return renderDocuments(null);
+        main.innerHTML = '<p class="loading">Loading evidence…</p>';
+        try {
+          const detail = await api(casePath(selected));
+          if (renderId !== state.renderId) return;
+          state.detail = detail;
+          if (current === "case") renderCase(detail);
+          else renderDocuments(detail);
+        } catch (error) {
+          if (renderId === state.renderId) main.innerHTML = '<p class="error-message">' + e(error.message) + '</p>';
+        }
+      }
+    }
+
+    function formField(label, key, value, options = {}) {
+      const { type = "text", max = 160, required = false } = options;
+      return '<label>' + e(label) + '<input name="' + key + '" type="' + type + '" value="' + e(value) + '"' +
+        (type === "text" ? ' maxlength="' + max + '"' : "") + (required ? " required" : "") + '></label>';
+    }
+
+    function openModal(title, subtitle, fields, submitLabel, submit) {
+      modalContent.innerHTML = '<div class="dialog-header"><div><h2 id="modal-title">' + e(title) + '</h2><p>' + e(subtitle) +
+        '</p></div><button class="button quiet close-modal" type="button" aria-label="Close dialog">×</button></div>' +
+        '<form id="modal-form"><fieldset class="dialog-fields">' + fields + '</fieldset><p class="form-error" role="alert" hidden></p>' +
+        '<div class="dialog-footer"><button class="button secondary close-modal" type="button">Cancel</button><button class="button primary" type="submit">' +
+        e(submitLabel) + '</button></div></form>';
+      modalContent.querySelectorAll(".close-modal").forEach(button => button.onclick = () => dialog.close());
+      const form = modalContent.querySelector("form");
+      form.onsubmit = async event => {
+        event.preventDefault();
+        const error = form.querySelector(".form-error");
+        error.hidden = true;
+        const controls = [...form.elements];
+        const values = Object.fromEntries(new FormData(form));
+        controls.forEach(control => control.disabled = true);
+        try {
+          await submit(values);
+          dialog.close();
+        } catch (failure) {
+          error.textContent = failure.message;
+          error.hidden = false;
+        } finally {
+          controls.forEach(control => control.disabled = false);
+        }
+      };
+      dialog.showModal();
+    }
+
+    function notify(message) {
+      const toast = document.querySelector("#toast");
+      toast.textContent = message;
+      toast.classList.add("shown");
+      clearTimeout(notify.timer);
+      notify.timer = setTimeout(() => toast.classList.remove("shown"), 3600);
+    }
+
+    function customerForm(customer = {}) {
+      const req = { required: true };
+      const date = { type: "date", required: true };
+      openModal(customer.id ? "Edit customer record" : "Add customer", "Enter the details from the customer master record.",
+        formField("Full name", "name", customer.name, req) + formField("Date of birth", "dob", customer.dob, date) +
+        formField("Address", "address", customer.address, { ...req, max: 500 }) +
+        formField("Next review date", "review_due", customer.review_due || state.today, date) +
+        '<label>Risk tier<select name="risk">' + ["Standard", "Elevated", "High"].map(risk => '<option' +
+          (risk === customer.risk ? " selected" : "") + '>' + risk + '</option>').join("") + '</select></label>' +
+        formField("Customer segment", "segment", customer.segment || "Individual", { ...req, max: 60 }), "Save customer", async data => {
+          const result = await api(customer.id ? casePath(customer.id) : "/api/cases", customer.id ? "PUT" : "POST", data);
+          await refresh();
+          notify("Customer record saved.");
+          if (location.hash === caseLink(result.id)) await navigate();
+          else location.hash = caseLink(result.id);
+        });
+    }
+
+    function uploadForm(current) {
+      openModal("Upload evidence", "PDF, UTF-8 TXT, PNG or JPEG · up to 10 MB per file.",
+        '<label>Customer<select name="case_id" required>' + caseOptions(current, !current) + '</select></label>' +
+        '<label>Document type<select name="kind">' + Object.entries(types).map(([key, label]) =>
+          '<option value="' + key + '">' + label + '</option>').join("") + '</select></label>' +
+        '<label>Original file<input type="file" name="file" accept=".pdf,.txt,.png,.jpg,.jpeg" required></label>',
+        "Upload document", async data => {
+          if (!data.file.size || data.file.size > 10 * 1024 * 1024) throw Error("Choose a file between 1 byte and 10 MB.");
+          const params = new URLSearchParams({ filename: data.file.name, kind: data.kind });
+          await api(casePath(data.case_id) + "/documents?" + params, "POST", data.file, true);
+          await refresh();
+          notify("Evidence uploaded. Review its observed fields.");
+          if (state.route.view === "documents") {
+            const target = "#documents/" + data.case_id;
+            if (location.hash === target) await navigate();
+            else location.hash = target;
+          } else if (location.hash === caseLink(data.case_id)) await navigate();
+          else location.hash = caseLink(data.case_id);
+        });
+    }
+
+    function fieldsForm(doc, caseId) {
+      openModal("Observed evidence fields", doc.filename + " · " + doc.source, Object.entries(labels).map(([key, label]) =>
+        formField(label, key, doc.fields[key], { type: ["dob", "expiry", "issued"].includes(key) ? "date" : "text", max: key === "address" ? 500 : 160 })
+      ).join("") + '<label class="check"><input type="checkbox" name="archived"' + (doc.archived ? " checked" : "") +
+        '> Archive superseded evidence</label>', "Save observed fields", async data => {
+          data.archived = data.archived === "on";
+          await api(casePath(caseId) + "/documents/" + doc.id, "PUT", data);
+          await refresh();
+          await navigate();
+          notify("Observed fields saved. Checks updated.");
+        });
+    }
+
+    async function ask(question) {
+      const id = state.selected;
+      if (!id || !question.trim() || state.pending.has(id)) return;
+      const turn = { question: question.trim() };
+      state.threads[id] ||= [];
+      state.threads[id].push(turn);
+      state.pending.add(id);
+      const input = document.querySelector("#question");
+      if (input) input.value = "";
+      renderAssistant();
+      try {
+        turn.result = await api(casePath(id) + "/ask", "POST", { question: turn.question });
+      } catch (error) {
+        turn.error = error.message;
+      } finally {
+        state.pending.delete(id);
+        if (state.route.view === "assistant" && state.selected === id) renderAssistant(true);
+      }
+    }
+
+    main.addEventListener("click", event => {
+      const target = event.target.closest("[data-action]");
+      if (!target) return;
+      const detail = state.detail;
+      switch (target.dataset.action) {
+        case "new": customerForm(); break;
+        case "edit": customerForm(detail.customer); break;
+        case "upload": uploadForm(detail?.customer.id); break;
+        case "fields": fieldsForm(detail.documents.find(doc => doc.id === target.dataset.doc), detail.customer.id); break;
+        case "suggest": ask(target.dataset.question); break;
+        case "model": refreshModel(); break;
+      }
+    });
+    main.addEventListener("input", event => {
+      if (event.target.id === "search") {
+        state.search = event.target.value;
+        updateQueue();
+      }
+    });
+    main.addEventListener("change", event => {
+      const { id, value } = event.target;
+      if (id === "status-filter") {
+        state.filter = value;
+        updateQueue();
+      } else if (id === "documents-case") location.hash = "#documents/" + value;
+      else if (id === "assistant-case") location.hash = "#assistant/" + value;
+    });
+    main.addEventListener("submit", event => {
+      if (event.target.id === "ask-form") {
+        event.preventDefault();
+        ask(new FormData(event.target).get("question") || "");
+      }
+    });
+    dialog.addEventListener("cancel", event => {
+      if (dialog.querySelector("fieldset")?.disabled) event.preventDefault();
+    });
+    window.addEventListener("hashchange", () => {
+      window.scrollTo(0, 0);
+      navigate();
+    });
+    refresh().then(() => {
+      navigate();
+      refreshModel();
+    }).catch(error => {
+      main.setAttribute("aria-busy", "false");
+      main.innerHTML = '<p class="error-message">' + e(error.message) + '</p>';
+    });
+  </script>
+</body>
+
+</html>

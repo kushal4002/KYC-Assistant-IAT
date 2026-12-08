@@ -1,0 +1,25 @@
+[
+  {
+    "id": "priority",
+    "path": "customer_fixtures/priority_cases.json",
+    "purpose": "Synthetic demo fixtures",
+    "sample_documents": ["sample-expired-identity.pdf", "sample-conflicting-address.pdf"]
+  },
+  {
+    "id": "routine",
+    "path": "customer_fixtures/routine_cases.json",
+    "purpose": "Synthetic demo fixtures",
+    "sample_documents": ["sample-current-identity.pdf", "sample-current-address.pdf"]
+  },
+  {
+    "id": "follow-up",
+    "path": "customer_fixtures/follow_up_cases.json",
+    "purpose": "Synthetic demo fixtures",
+    "sample_documents": ["sample-supporting-note.pdf"]
+  },
+  {
+    "id": "current",
+    "path": "customer_fixtures/current_cases.json",
+    "purpose": "Synthetic demo fixtures"
+  }
+]

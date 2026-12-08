@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Maya Patel",
+    "risk": "High",
+    "review_offset": -19,
+    "identity": "expired",
+    "proof": "mismatch"
+  },
+  {
+    "name": "Liam Foster",
+    "risk": "Elevated",
+    "review_offset": -7,
+    "identity": "missing",
+    "proof": "ok"
+  },
+  {
+    "name": "Sofia Romero",
+    "risk": "Standard",
+    "review_offset": 11,
+    "identity": "soon",
+    "proof": "ok"
+  }
+]

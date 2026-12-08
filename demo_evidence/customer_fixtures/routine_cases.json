@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Noah Williams",
+    "risk": "High",
+    "review_offset": -3,
+    "identity": "conflict",
+    "proof": "missing"
+  },
+  {
+    "name": "Amara Okafor",
+    "risk": "Standard",
+    "review_offset": 83,
+    "identity": "ok",
+    "proof": "ok"
+  },
+  {
+    "name": "Ethan Brooks",
+    "risk": "Elevated",
+    "review_offset": 104,
+    "identity": "ok",
+    "proof": "ok"
+  }
+]

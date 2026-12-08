@@ -1,0 +1,6 @@
+{
+  "review_due_soon_days": 30,
+  "identity_expiring_soon_days": 60,
+  "address_max_age_days": 90,
+  "required_document_types": ["identity", "address"]
+}
