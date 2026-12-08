@@ -51,12 +51,6 @@ Edit `evidence_ingestion/review_policy.yaml` (YAML in JSON syntax) and restart t
 
 ## Project structure
 
-1. Ingestion SDK - evidence_ingestion
-2. Retrieval SDK - evidence_retrieval
-3. Agent SDK - kyc_assistant
-4. Frotend - review_dashboard
-5. Service SDK - review_service
-
     kyc-review-desk/
     ├── kyc_assistant/         Case context, review checks, and Ollama Q&A
     ├── evidence_ingestion/    Evidence storage, text extraction, and review policy
@@ -69,9 +63,15 @@ Edit `evidence_ingestion/review_policy.yaml` (YAML in JSON syntax) and restart t
     ├── ollama_client.py
     └── requirements.txt
 
-The demo evidence folder holds synthetic customer fixtures alongside sample PDFs. The PDFs can be uploaded to a practice case for Jordan Example. Create the record with a birth date of 1990-05-14 and an address of 25 Example Lane to test matching and conflicting documents. The sample address PDFs have a fixed issue date, so their freshness changes over time. SQLite stores originals and extracted evidence after upload.
+The demo evidence folder holds synthetic customer fixtures alongside sample PDFs. The PDFs can be uploaded to a practice case for Jordan Example. Create the record with a birth date of 1990-05-14 and an address of 25 Example Lane to test matching and conflicting documents. The sample address PDFs have a fixed issue date, so their freshness changes over time.
 
-The service initializes the database automatically. The project also supports these command-line entry points:
+## IAT COMPONENTS
+
+1. Ingestion SDK - evidence_ingestion
+2. Retrieval SDK - evidence_retrieval
+3. Agent SDK - kyc_assistant
+4. Frotend - review_dashboard
+5. Service SDK - review_service
 
 
 ## Sample Output
